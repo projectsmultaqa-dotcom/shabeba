@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملتقى شبيبة الطاهرة</title>
+<meta name="description" content="ملفات PDF، مواعيد اللقاءات، والإعلانات لملتقى شبيبة الطاهرة">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav container">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon.svg" alt="">
+      <span class="brand-text">ملتقى شبيبة الطاهرة<small>معاً على درب المعرفة</small></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#files">الملفات</a></li>
+      <li><a href="#schedule">المواعيد</a></li>
+      <li><a href="#announcements">الإعلانات</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">أهلاً بك</span>
+    <h1>مساحتك لمتابعة أنشطة وفعاليات الملتقى</h1>
+    <p>حمّل الملفات، واطّلع على مواعيد اللقاءات والإعلانات القادمة — كل ذلك دون الحاجة لإنشاء حساب.</p>
+    <div class="hero-actions">
+      <a href="#files" class="btn btn-gold">تصفّح الملفات</a>
+      <button id="notifyBtn" class="btn btn-ghost">🔔 فعّل الإشعارات</button>
+    </div>
+  </div>
+  <svg class="arch-frame" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,110 L0,60 C0,60 150,0 600,0 C1050,0 1200,60 1200,60 L1200,110 Z"></path>
+  </svg>
+</section>
+
+<section class="section" id="announceSection">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>الإعلانات</h2>
+        <p>آخر المستجدات من إدارة الملتقى</p>
+      </div>
+    </div>
+    <div class="announce-list" id="announceList">
+      <div class="state-box"><strong>جارٍ التحميل…</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="files">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>الملفات</h2>
+        <p>مواد ومرفقات بصيغة PDF</p>
+      </div>
+    </div>
+    <div class="grid" id="filesGrid">
+      <div class="state-box"><strong>جارٍ التحميل…</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="schedule">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>المواعيد القادمة</h2>
+        <p>لا تفوّت أي لقاء</p>
+      </div>
+    </div>
+    <div id="scheduleList">
+      <div class="state-box"><strong>جارٍ التحميل…</strong></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ملتقى شبيبة الطاهرة © <span id="year"></span> — <a href="admin.html">دخول المشرفين</a></p>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<!-- Firebase SDKs (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

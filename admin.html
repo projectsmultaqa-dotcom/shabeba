@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — ملتقى شبيبة الطاهرة</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-shell">
+
+<!-- شاشة تسجيل الدخول -->
+<div class="admin-login" id="adminLogin">
+  <form class="login-card" id="loginForm">
+    <img class="brand-mark" src="icons/icon.svg" alt="" style="width:52px;height:52px;margin-inline:auto;">
+    <h1>لوحة تحكم المشرفين</h1>
+    <p>سجّل الدخول ببريدك الإلكتروني وكلمة المرور المخصصة لك</p>
+    <div class="form-error" id="loginError"></div>
+    <div class="field">
+      <label for="loginEmail">البريد الإلكتروني</label>
+      <input type="email" id="loginEmail" required autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="loginPassword">كلمة المرور</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-gold btn-block">دخول</button>
+  </form>
+</div>
+
+<!-- التطبيق بعد تسجيل الدخول -->
+<div class="admin-app" id="adminApp" style="display:none; flex-direction:column; min-height:100vh;">
+  <div class="admin-topbar">
+    <div class="container">
+      <span class="brand-text" style="font-size:1.1rem;">لوحة تحكم ملتقى شبيبة الطاهرة</span>
+      <button class="btn btn-ghost" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <button class="active" data-panel="panel-files">📄 الملفات</button>
+      <button data-panel="panel-schedule">📅 المواعيد</button>
+      <button data-panel="panel-announcements">📢 الإعلانات</button>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- الملفات -->
+      <section class="admin-panel active" id="panel-files">
+        <div class="panel-head">
+          <h2>الملفات</h2>
+          <button class="btn btn-gold" data-open-modal="files">+ إضافة ملف</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>العنوان</th><th>التاريخ</th><th>الرابط</th><th>إجراءات</th></tr></thead>
+            <tbody id="filesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- المواعيد -->
+      <section class="admin-panel" id="panel-schedule">
+        <div class="panel-head">
+          <h2>المواعيد</h2>
+          <button class="btn btn-gold" data-open-modal="schedule">+ إضافة موعد</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>العنوان</th><th>التاريخ والوقت</th><th>المكان</th><th>إجراءات</th></tr></thead>
+            <tbody id="scheduleTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- الإعلانات -->
+      <section class="admin-panel" id="panel-announcements">
+        <div class="panel-head">
+          <h2>الإعلانات</h2>
+          <button class="btn btn-gold" data-open-modal="announcements">+ إضافة إعلان</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>العنوان</th><th>النص</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+            <tbody id="announceTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal: ملف -->
+<div class="modal-backdrop" id="modal-files">
+  <div class="modal">
+    <h3 id="title-files">إضافة ملف</h3>
+    <form id="form-files">
+      <div class="field"><label>العنوان</label><input name="title" required></div>
+      <div class="field"><label>الوصف</label><textarea name="description" rows="3"></textarea></div>
+      <div class="field"><label>ملف PDF</label><input name="pdfFile" type="file" accept="application/pdf"></div>
+      <input type="hidden" name="existingUrl">
+      <div class="progress-bar" id="fileProgress" style="display:none;"><span></span></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button type="submit" class="btn btn-gold" style="flex:1;">حفظ</button>
+        <button type="button" class="btn btn-ghost" style="flex:1; color:#0F3D3E; border-color:#D9D2C2;" data-close-modal="modal-files">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: موعد -->
+<div class="modal-backdrop" id="modal-schedule">
+  <div class="modal">
+    <h3 id="title-schedule">إضافة موعد</h3>
+    <form id="form-schedule">
+      <div class="field"><label>العنوان</label><input name="title" required></div>
+      <div class="field"><label>التاريخ والوقت</label><input name="dateISO" type="datetime-local" required></div>
+      <div class="field"><label>المكان</label><input name="location"></div>
+      <div class="field"><label>ملاحظات</label><textarea name="notes" rows="2"></textarea></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button type="submit" class="btn btn-gold" style="flex:1;">حفظ</button>
+        <button type="button" class="btn btn-ghost" style="flex:1; color:#0F3D3E; border-color:#D9D2C2;" data-close-modal="modal-schedule">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: إعلان -->
+<div class="modal-backdrop" id="modal-announcements">
+  <div class="modal">
+    <h3 id="title-announcements">إضافة إعلان</h3>
+    <form id="form-announcements">
+      <div class="field"><label>العنوان</label><input name="title" required></div>
+      <div class="field"><label>النص</label><textarea name="body" rows="4" required></textarea></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button type="submit" class="btn btn-gold" style="flex:1;">حفظ</button>
+        <button type="button" class="btn btn-ghost" style="flex:1; color:#0F3D3E; border-color:#D9D2C2;" data-close-modal="modal-announcements">إلغاء</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDKs (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
